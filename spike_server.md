@@ -1,17 +1,17 @@
 # Spike Server
 
-# Install Ubuntu Budgie 18.04 Long term support
+## Install Ubuntu Budgie 18.04 Long term support
 Username `ibladmin` will be sudoer
 Computer name (hostname) `iblserver`
 
 
-# Install SSH
+## Install SSH
 	sudo apt-get update
 	sudo apt-get install openssh-server
 	sudo service ssh start
 
 
-# Install PYTHON and IBLLIB	
+## Install PYTHON and IBLLIB	
 Installation of general Python tools  
 
 	mkdir ~/Documents/PYTHON
@@ -36,8 +36,8 @@ Mettre ça dans le bashrc:
 
 	alias ibllib="source ~/Documents/PYTHON/ibllib/venv/bin/activate; cd ~/Documents/PYTHON/ibllib"
 
-# Setup the RAID array through MDADM
-## Server side
+## Setup the RAID array through MDADM
+### Server side
 RAID means **Redundant Array of Independent Disks**. It is a way to group several disks together for higher access speed and/or redundancy. Here we will group 3 disks together in a RAID level 5 configuration: 2 disks of data and one for bit parity. If one disk fails, we will be able to replace the disk without losing data. This bundle of 3 disks of 4Tb will be seen by the system as a single disk of roughly 8Tb.
 
 Install the module and identify the disks to RAID:
@@ -85,9 +85,9 @@ Last but not least, add the array configuration and mountpoint to system files s
 	echo '/dev/md0 /mnt/md0 ext4 defaults,nofail,discard 0 0' | sudo tee -a /etc/fstab
 
 
-# Enable SAMBA share
+## Enable SAMBA share
 
-## On the Linux side:
+### On the Linux side:
 	sudo nano /etc/smb.conf
 
 And add the following lines:
@@ -102,6 +102,6 @@ Then restart the service and setup a specific samba password
 	sudo service smbd restart
 	sudo smbpasswd -a ibladmin
 
-## On the Windows side
+### On the Windows side
 
 	net use Y: \\iblserver.champalimaud.pt\ibldata /ibladmin AndBingoWasHisName
